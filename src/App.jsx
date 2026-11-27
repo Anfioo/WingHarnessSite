@@ -42,17 +42,7 @@ const menuItems = [
 function Logo() {
   return (
     <span className="flex items-center gap-2.5">
-      <svg aria-hidden="true" viewBox="0 0 64 64" className="size-8">
-        <rect width="64" height="64" rx="14" className="fill-fg" />
-        <path
-          d="M14 20 L24 46 L32 28 L40 46 L50 20"
-          fill="none"
-          strokeWidth="4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="stroke-bg"
-        />
-      </svg>
+      <img src="/logo.svg" alt="WingHarness" className="size-8 rounded-[9px] object-contain" style={{ filter: 'var(--logo-filter)' }} />
       <span className="text-[15px] font-semibold tracking-tight">WingHarness</span>
     </span>
   )
@@ -113,7 +103,7 @@ export default function App() {
       </div>
 
       <header className="sticky top-0 z-10 border-b border-line/60 bg-bg/80 backdrop-blur">
-        <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+        <nav className="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="#top" aria-label="WingHarness 首页">
             <Logo />
           </a>

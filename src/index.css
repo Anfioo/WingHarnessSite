@@ -17,6 +17,7 @@
   --muted: #6e6e73;
   --line: #d2d2d7;
   --surface: #ffffff;
+  --logo-filter: none;
   color-scheme: light;
 }
 
@@ -27,6 +28,7 @@
     --muted: #86868b;
     --line: #2c2c2e;
     --surface: #111113;
+    --logo-filter: invert(1);
     color-scheme: dark;
   }
 }
@@ -37,6 +39,7 @@
   --muted: #6e6e73;
   --line: #d2d2d7;
   --surface: #ffffff;
+  --logo-filter: none;
   color-scheme: light;
 }
 
@@ -46,6 +49,7 @@
   --muted: #86868b;
   --line: #2c2c2e;
   --surface: #111113;
+  --logo-filter: invert(1);
   color-scheme: dark;
 }
 
