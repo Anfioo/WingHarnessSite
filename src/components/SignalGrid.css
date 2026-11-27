@@ -1,0 +1,103 @@
+.signal-grid {
+  position: absolute;
+  inset: 0;
+  z-index: var(--signal-grid-z, -1);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  isolation: isolate;
+  opacity: var(--signal-grid-opacity, 0.36);
+  color: var(--signal-grid-accent, var(--fg));
+  contain: paint;
+}
+
+.signal-grid__wash,
+.signal-grid__scan,
+.signal-grid__dots {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.signal-grid__wash {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, currentColor 10%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, currentColor 10%, transparent) 1px, transparent 1px);
+  background-size: var(--signal-grid-size) var(--signal-grid-size);
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 82%);
+}
+
+.signal-grid__wash::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 0%, color-mix(in srgb, currentColor 7%, transparent) 48%, transparent 72%);
+  content: '';
+  transform: translateX(-100%);
+  animation: signal-grid-sheen 15s ease-in-out infinite;
+}
+
+.signal-grid__scan {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 4px,
+    color-mix(in srgb, currentColor 5%, transparent) 5px,
+    transparent 6px
+  );
+  opacity: 0.6;
+}
+
+.signal-grid[data-scan='on'] .signal-grid__scan::after {
+  position: absolute;
+  inset: -30% 0 auto;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, currentColor 12%, transparent), transparent);
+  content: '';
+  animation: signal-grid-scan 9s linear infinite;
+}
+
+.signal-grid__dots {
+  filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 32%, transparent));
+}
+
+.signal-grid__dot {
+  position: absolute;
+  left: var(--dot-left);
+  top: var(--dot-top);
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.18;
+  transform: scale(var(--dot-scale));
+  animation: signal-grid-pulse var(--dot-duration) ease-in-out var(--dot-delay) infinite;
+}
+
+@keyframes signal-grid-pulse {
+  0%, 100% { opacity: 0.12; transform: scale(var(--dot-scale)); }
+  45% { opacity: 0.72; transform: scale(calc(var(--dot-scale) * 1.8)); }
+  60% { opacity: 0.2; transform: scale(calc(var(--dot-scale) * 0.9)); }
+}
+
+@keyframes signal-grid-scan {
+  from { transform: translateY(0); }
+  to { transform: translateY(430%); }
+}
+
+@keyframes signal-grid-sheen {
+  0%, 28% { transform: translateX(-100%); }
+  58%, 100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-grid__wash::after,
+  .signal-grid__scan::after,
+  .signal-grid__dot {
+    animation: none;
+  }
+
+  .signal-grid__dot {
+    opacity: 0.28;
+  }
+}

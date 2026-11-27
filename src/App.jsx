@@ -1,6 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Download04Icon, InformationCircleIcon, Layers01Icon, Home01Icon } from '@hugeicons/core-free-icons'
 import BranchedMenu from '@/components/BranchedMenu'
+import FeatureRail from '@/components/FeatureRail'
+import SignalGrid from '@/components/SignalGrid'
 import SwarmCursor from '@/components/SwarmCursor'
 import HoloMosaic from '@/components/HoloMosaic'
 import TechText from '@/components/TechText'
@@ -67,6 +71,36 @@ export default function App() {
     return () => observer.disconnect()
   }, [])
 
+  useLayoutEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    const context = gsap.context(() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (reduced) return
+      gsap.from('.motion-reveal', {
+        y: 36,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#features', start: 'top 78%', once: true },
+      })
+      gsap.from('.motion-card', {
+        y: 28,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#download', start: 'top 82%', once: true },
+      })
+      gsap.to('.scroll-progress', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: { trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.35 },
+      })
+    })
+    return () => context.revert()
+  }, [])
+
   const jumpTo = (value) => {
     document.getElementById(value)?.scrollIntoView({ behavior: 'smooth' })
     setActiveSection(value)
@@ -85,6 +119,7 @@ export default function App() {
       className="min-h-screen"
     >
       <>
+      <div className="scroll-progress fixed left-0 right-0 top-0 z-30 h-0.5 origin-left scale-x-0 bg-fg" aria-hidden="true" />
       <div className="fixed left-4 top-20 z-20 hidden sm:block lg:left-8">
         <BranchedMenu
           items={menuItems}
@@ -157,6 +192,7 @@ export default function App() {
 
       <main id="top">
         <section id="home" className="relative isolate overflow-hidden border-b border-line">
+          <SignalGrid dotCount={28} gridSize={48} opacity={0.28} seed={7} />
           <div className="absolute inset-0 -z-20">
             <HoloMosaic
               color={isDark ? '#000000' : '#f5f5f7'}
@@ -226,27 +262,13 @@ export default function App() {
 
         <section id="features" className="border-t border-line">
           <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-            <div className="flex items-end justify-between gap-6">
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">开箱即用的能力</h2>
-              <span className="hidden font-mono text-xs text-muted sm:block">/ 04</span>
-            </div>
-            <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-              {features.map((feature, index) => (
-                <li key={feature.title} className="bg-surface p-7 sm:p-8">
-                  <span className="font-mono text-xs text-muted">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                  <h3 className="mt-5 text-base font-semibold">{feature.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">{feature.description}</p>
-                </li>
-              ))}
-            </ul>
+            <FeatureRail features={features} className="motion-reveal" />
           </div>
         </section>
 
         <section id="download" className="border-t border-line">
           <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-            <div className="rounded-2xl border border-line bg-surface px-7 py-12 sm:px-14 sm:py-16">
+            <div className="motion-card rounded-2xl border border-line bg-surface px-7 py-12 sm:px-14 sm:py-16">
               <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">Download</p>
               <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">
                 在 Windows 上开始使用
