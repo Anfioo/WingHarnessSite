@@ -1,3 +1,7 @@
+import { useEffect, useState } from 'react'
+import { Download04Icon, InformationCircleIcon, Layers01Icon, Home01Icon } from '@hugeicons/core-free-icons'
+import BranchedMenu from '@/components/BranchedMenu'
+import SwarmCursor from '@/components/SwarmCursor'
 import HoloMosaic from '@/components/HoloMosaic'
 import TechText from '@/components/TechText'
 import { usePrefersDark } from '@/hooks/usePrefersDark'
@@ -23,6 +27,18 @@ const features = [
 
 const githubUrl = 'https://github.com/Anfioo/WingHarness'
 
+const menuItems = [
+  {
+    label: 'WingHarness',
+    children: [
+      { value: 'home', label: '首页', icon: Home01Icon },
+      { value: 'features', label: '核心能力', icon: Layers01Icon },
+      { value: 'download', label: '下载', icon: Download04Icon },
+      { value: 'about', label: '关于项目', icon: InformationCircleIcon },
+    ],
+  },
+]
+
 function Logo() {
   return (
     <span className="flex items-center gap-2.5">
@@ -44,9 +60,58 @@ function Logo() {
 
 export default function App() {
   const { isDark, toggleTheme } = usePrefersDark()
+  const [activeSection, setActiveSection] = useState('home')
+
+  useEffect(() => {
+    const sections = ['home', 'features', 'download', 'about']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)
+        if (visible[0]) setActiveSection(visible[0].target.id)
+      },
+      { rootMargin: '-18% 0px -58% 0px', threshold: [0.1, 0.25, 0.5] },
+    )
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  const jumpTo = (value) => {
+    document.getElementById(value)?.scrollIntoView({ behavior: 'smooth' })
+    setActiveSection(value)
+  }
 
   return (
-    <>
+    <SwarmCursor
+      count={390}
+      size={5.6}
+      spread={105}
+      swirl={0.6}
+      clickEffect="burst"
+      color={isDark ? '#ffffff' : '#18181b'}
+      accentColor={isDark ? '#d7e6ff' : '#4f46e5'}
+      lightMode={!isDark}
+      className="min-h-screen"
+    >
+      <>
+      <div className="fixed left-4 top-20 z-20 hidden sm:block lg:left-8">
+        <BranchedMenu
+          items={menuItems}
+          defaultOpen={[0]}
+          activeValue={activeSection}
+          onSelect={jumpTo}
+          color="var(--fg)"
+          accentColor="var(--fg)"
+          lineColor="var(--line)"
+          width={180}
+          rowHeight={34}
+          indent={32}
+          fontSize={13}
+          className="py-2 pr-4"
+        />
+      </div>
+
       <header className="sticky top-0 z-10 border-b border-line/60 bg-bg/80 backdrop-blur">
         <nav className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
           <a href="#top" aria-label="WingHarness 首页">
@@ -101,7 +166,7 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section className="relative isolate overflow-hidden border-b border-line">
+        <section id="home" className="relative isolate overflow-hidden border-b border-line">
           <div className="absolute inset-0 -z-20">
             <HoloMosaic
               color={isDark ? '#000000' : '#f5f5f7'}
@@ -220,6 +285,15 @@ export default function App() {
             </div>
           </div>
         </section>
+        <section id="about" className="border-t border-line">
+          <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+            <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">About</p>
+            <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">为桌面应用而生的起点</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+              WingHarness 是一个持续演进的 Tauri v2 基础模板。这里会逐步加入更多窗口能力、原生集成和开发工具，让每一次启动都更接近产品。
+            </p>
+          </div>
+        </section>
       </main>
 
       <footer className="border-t border-line">
@@ -228,6 +302,7 @@ export default function App() {
           <p>© {new Date().getFullYear()} WingHarness. All rights reserved.</p>
         </div>
       </footer>
-    </>
+      </>
+    </SwarmCursor>
   )
 }
