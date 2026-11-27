@@ -80,7 +80,6 @@ export default function App() {
         y: 36,
         opacity: 0,
         duration: 0.85,
-        stagger: 0.08,
         ease: 'power3.out',
         scrollTrigger: { trigger: '#features', start: 'top 78%', once: true },
       })
@@ -219,6 +218,12 @@ export default function App() {
           <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-bg/20 via-bg/10 to-bg" />
 
           <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-center px-6 py-20 sm:py-24">
+            <div className="mb-8 flex items-center gap-3 font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
+              <span className="status-dot" aria-hidden="true" />
+              <span>Open source desktop foundation</span>
+              <span className="hidden text-line sm:inline">/</span>
+              <span className="hidden sm:inline">Tauri v2 ready</span>
+            </div>
             <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">
               Tauri v2 · Desktop Foundation
             </p>
@@ -257,6 +262,20 @@ export default function App() {
               </a>
             </div>
             <p className="mt-4 font-mono text-xs text-muted">当前版本 · Windows 10 / 11 · x64</p>
+            <div className="mt-12 grid max-w-xl grid-cols-3 border-y border-line py-4">
+              <div>
+                <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">Runtime</p>
+                <p className="mt-1 text-sm font-medium">Tauri v2</p>
+              </div>
+              <div className="border-l border-line pl-4">
+                <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">Platform</p>
+                <p className="mt-1 text-sm font-medium">Windows</p>
+              </div>
+              <div className="border-l border-line pl-4">
+                <p className="font-mono text-[10px] tracking-[0.12em] text-muted uppercase">License</p>
+                <p className="mt-1 text-sm font-medium">Open source</p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -267,43 +286,45 @@ export default function App() {
         </section>
 
         <section id="download" className="border-t border-line">
-          <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-            <div className="motion-card rounded-2xl border border-line bg-surface px-7 py-12 sm:px-14 sm:py-16">
-              <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">Download</p>
-              <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">
-                在 Windows 上开始使用
-              </h2>
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
-                下载安装包并运行，或者从源码构建属于你自己的版本。发布页会同步最新安装包与更新日志。
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <a
-                  className="inline-flex h-11 items-center rounded-full bg-fg px-6 text-sm font-medium text-bg transition-opacity hover:opacity-80"
-                  href={`${githubUrl}/releases`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  前往下载
-                </a>
-                <a
-                  className="inline-flex h-11 items-center rounded-full border border-line px-6 text-sm font-medium transition-colors hover:border-fg"
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  GitHub 仓库
-                </a>
+          <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
+            <div className="motion-card relative overflow-hidden rounded-2xl border border-line bg-surface px-7 py-12 sm:px-14 sm:py-16">
+              <SignalGrid dotCount={12} gridSize={36} opacity={0.16} seed={19} />
+              <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+                <div>
+                  <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">Download</p>
+                  <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">在 Windows 上开始使用</h2>
+                  <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted sm:text-base">
+                    下载安装包并运行，或者从源码构建属于你自己的版本。发布页会同步最新安装包与更新日志。
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+                  <a className="inline-flex h-11 items-center rounded-full bg-fg px-6 text-sm font-medium text-bg transition-opacity hover:opacity-80" href={`${githubUrl}/releases`} target="_blank" rel="noreferrer">
+                    前往下载
+                  </a>
+                  <a className="inline-flex h-11 items-center rounded-full border border-line px-6 text-sm font-medium transition-colors hover:border-fg" href={githubUrl} target="_blank" rel="noreferrer">
+                    GitHub 仓库
+                  </a>
+                </div>
               </div>
             </div>
           </div>
         </section>
         <section id="about" className="border-t border-line">
-          <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-            <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">About</p>
-            <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">为桌面应用而生的起点</h2>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
-              WingHarness 是一个持续演进的 Tauri v2 基础模板。这里会逐步加入更多窗口能力、原生集成和开发工具，让每一次启动都更接近产品。
-            </p>
+          <div className="mx-auto grid max-w-5xl gap-12 px-6 py-20 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div>
+              <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">About / WingHarness</p>
+              <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">为桌面应用而生的起点</h2>
+            </div>
+            <div>
+              <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+                WingHarness 是一个持续演进的 Tauri v2 基础模板。它把窗口、路由、托盘、终端与文件预览这些基础能力整理成清晰的起点，让团队可以更快进入真正的产品设计。
+              </p>
+              <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-6 sm:grid-cols-3">
+                <div><p className="font-mono text-[10px] text-muted uppercase">Built for</p><p className="mt-2 text-sm font-medium">Product teams</p></div>
+                <div><p className="font-mono text-[10px] text-muted uppercase">Powered by</p><p className="mt-2 text-sm font-medium">Rust + React</p></div>
+                <div><p className="font-mono text-[10px] text-muted uppercase">Focus</p><p className="mt-2 text-sm font-medium">Ship faster</p></div>
+              </div>
+            </div>
           </div>
         </section>
       </main>
