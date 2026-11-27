@@ -1,3 +1,7 @@
+import HoloMosaic from '@/components/HoloMosaic'
+import TechText from '@/components/TechText'
+import { usePrefersDark } from '@/hooks/usePrefersDark'
+
 const features = [
   {
     title: '窗口与路由',
@@ -39,6 +43,8 @@ function Logo() {
 }
 
 export default function App() {
+  const isDark = usePrefersDark()
+
   return (
     <>
       <header className="sticky top-0 z-10 border-b border-line/60 bg-bg/80 backdrop-blur">
@@ -66,36 +72,72 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section className="mx-auto max-w-5xl px-6 pt-24 pb-20 sm:pt-32 sm:pb-28">
-          <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">
-            Tauri v2 · Desktop Foundation
-          </p>
-          <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-6xl">
-            把基础设施都接好，
-            <br />
-            第一行代码就写业务。
-          </h1>
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            WingHarness 是一个基于 Tauri v2 的桌面应用基座。窗口、路由、托盘、终端与文件预览都已就位，
-            你只需要关心真正重要的部分。
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a
-              className="inline-flex h-11 items-center rounded-full bg-fg px-6 text-sm font-medium text-bg transition-opacity hover:opacity-80"
-              href="#download"
-            >
-              下载 Windows 版
-            </a>
-            <a
-              className="inline-flex h-11 items-center rounded-full border border-line px-6 text-sm font-medium transition-colors hover:border-fg"
-              href={githubUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              查看源码
-            </a>
+        <section className="relative isolate overflow-hidden border-b border-line">
+          <div className="absolute inset-0 -z-20">
+            <HoloMosaic
+              color={isDark ? '#000000' : '#f5f5f7'}
+              metalColor={isDark ? '#e8ebf1' : '#6e6e73'}
+              spectrum="full"
+              lightMode={!isDark}
+              tileSize={1}
+              gap={0.08}
+              scatter={0.3}
+              tilt={0.35}
+              saturation={isDark ? 0.22 : 0.16}
+              intensity={isDark ? 1.2 : 1.05}
+              ripple={0.6}
+              glitter={0.8}
+              sheen={0.8}
+              grain={0.06}
+              speed={0.5}
+              fade={0.18}
+              intro
+              mouseInteraction
+              flipOnClick
+            />
           </div>
-          <p className="mt-5 font-mono text-xs text-muted">当前版本 · Windows 10 / 11 · x64</p>
+          <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-bg/20 via-bg/10 to-bg" />
+
+          <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-center px-6 py-20 sm:py-24">
+            <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">
+              Tauri v2 · Desktop Foundation
+            </p>
+            <TechText
+              text="WingHarness"
+              fontSize={180}
+              fontWeight={600}
+              align="left"
+              reveal="letter"
+              intro="none"
+              clickKick
+              guides={false}
+              className="mt-3 h-40 w-full sm:h-52 lg:h-64"
+            />
+            <h1 className="mt-8 max-w-2xl text-2xl font-semibold leading-[1.25] tracking-tight text-balance sm:text-3xl lg:text-4xl">
+              把基础设施都接好，第一行代码就写业务。
+            </h1>
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+              WingHarness 是一个基于 Tauri v2 的桌面应用基座。窗口、路由、托盘、终端与文件预览都已就位，
+              你只需要关心真正重要的部分。
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                className="inline-flex h-11 items-center rounded-full bg-fg px-6 text-sm font-medium text-bg transition-opacity hover:opacity-80"
+                href="#download"
+              >
+                下载 Windows 版
+              </a>
+              <a
+                className="inline-flex h-11 items-center rounded-full border border-line px-6 text-sm font-medium transition-colors hover:border-fg"
+                href={githubUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                查看源码
+              </a>
+            </div>
+            <p className="mt-4 font-mono text-xs text-muted">当前版本 · Windows 10 / 11 · x64</p>
+          </div>
         </section>
 
         <section id="features" className="border-t border-line">

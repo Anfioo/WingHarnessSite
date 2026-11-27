@@ -32,10 +32,11 @@ jsconfig.json         @/* 路径别名提示
 components.json       shadcn / React Bits registry 配置
 public/favicon.svg    站点图标
 src/main.jsx          React 挂载
-src/App.jsx           首页（导航 / Hero / 特性 / 下载 / 页脚）
+src/App.jsx           首页（导航 / HoloMosaic Hero / 特性 / 下载 / 页脚）
 src/index.css         Tailwind 引入 + 黑白灰设计令牌
 src/lib/utils.js      cn() 类名合并工具
-src/components/       组件（含已安装的 ShinyText）
+src/hooks/            系统主题检测
+src/components/       React Bits 组件
 ```
 
 ## React Bits
@@ -52,18 +53,26 @@ registry 已写入 `components.json`：
 }
 ```
 
-本项目使用 **JavaScript + Tailwind**，因此安装时选择 `-JS-TW` 后缀：
+本项目同时使用了两种组件变体：
 
 ```sh
-# 示例：添加 Split Text（会动安装该组件需要的依赖，如 gsap）
+# Tailwind 版本示例
 pnpm dlx shadcn@latest add @react-bits/SplitText-JS-TW
+
+# 当前首屏使用的 CSS 版本
+pnpm dlx shadcn@latest add @react-bits/HoloMosaic-JS-CSS
+pnpm dlx shadcn@latest add @react-bits/TechText-JS-CSS
 ```
 
-- `-JS-TW`：JavaScript + Tailwind（本项目使用）
+- `-JS-TW`：JavaScript + Tailwind
 - `-JS-CSS`：JavaScript + 原生 CSS
 - `-TS-TW` / `-TS-CSS`：TypeScript 版本
 
-组件会被复制到 `src/components/`，之后完全由你掌控。已安装一个无额外依赖的示例：`src/components/ShinyText.jsx`。
+组件会被复制到 `src/components/`，之后完全由你掌控。当前首屏集成方式：
+
+- **HoloMosaic**：Hero 区域的 WebGL2 全屏背景，随系统深浅色主题切换参数。
+- **TechText**：Hero 区域的 `WingHarness` 互动名称，支持指针扫过、拖动和点击弹跳。
+- **ShinyText**：已安装但暂未放入页面，作为 React Bits registry 连通性示例。
 
 > shadcn CLI 只是安装器，不会出现在运行时依赖里。`components.json`、`jsconfig.json` 和 `cn()` 已配好；shadcn/ui 的成套组件和主题令牌暂未引入，需要时再接入。
 
@@ -71,4 +80,5 @@ pnpm dlx shadcn@latest add @react-bits/SplitText-JS-TW
 
 - 颜色统一走 `src/index.css` 的语义令牌：`bg-bg`、`text-fg`、`text-muted`、`border-line`、`bg-surface`。
 - 主题跟随系统 `prefers-color-scheme`，无需 JS 切换；需要手动切换时再引入 `data-theme`。
+- HoloMosaic 依赖 WebGL2；不支持 WebGL2 的浏览器会保留页面内容，但背景效果不会绘制。
 - 其余依赖按需添加，保持包数量最小。
