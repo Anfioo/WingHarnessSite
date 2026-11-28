@@ -22,21 +22,22 @@ export default function HorizontalDeck({ id = 'workflow' }) {
       const desktop = window.matchMedia('(min-width: 900px)').matches
       if (!desktop) return
       const distance = () => Math.max(0, track.current.scrollWidth - window.innerWidth)
-      gsap.to(track.current, {
-        x: () => -distance(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: root.current,
-          start: 'top top',
-          end: () => `+=${distance() + window.innerHeight * 0.35}`,
-          scrub: 1,
-          pin: true,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
+      gsap.fromTo(track.current,
+        { x: 0 },
+        {
+          x: () => -distance(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: root.current,
+            start: 'top 78%',
+            end: 'bottom 22%',
+            scrub: 1,
+            invalidateOnRefresh: true,
+          },
         },
-      })
+      )
       gsap.to('.workflow-heading', {
-        xPercent: -18,
+        xPercent: -12,
         ease: 'none',
         scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: 1 },
       })
