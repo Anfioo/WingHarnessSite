@@ -1,0 +1,5 @@
+.marquee { overflow: hidden; border-block: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.marquee__track { display: flex; width: max-content; will-change: transform; }
+.marquee__item { display: inline-flex; align-items: center; padding: 1.1rem 0; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; }
+.marquee__item i { width: 5px; height: 5px; margin-inline: 2.3rem; transform: rotate(45deg); background: currentColor; opacity: .45; }
+@media (max-width: 640px) { .marquee__item i { margin-inline: 1.4rem; } }

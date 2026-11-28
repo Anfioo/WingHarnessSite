@@ -5,6 +5,8 @@ import { Download04Icon, InformationCircleIcon, Layers01Icon, Home01Icon } from 
 import BranchedMenu from '@/components/BranchedMenu'
 import FeatureRail from '@/components/FeatureRail'
 import SignalGrid from '@/components/SignalGrid'
+import MaskReveal from '@/components/MaskReveal'
+import Marquee from '@/components/Marquee'
 import SwarmCursor from '@/components/SwarmCursor'
 import HoloMosaic from '@/components/HoloMosaic'
 import TechText from '@/components/TechText'
@@ -190,7 +192,7 @@ export default function App() {
       </header>
 
       <main id="top">
-        <section id="home" className="relative isolate overflow-hidden border-b border-line">
+        <MaskReveal as="section" variant="inset" className="hero-section relative isolate overflow-hidden border-b border-line" id="home">
           <SignalGrid dotCount={28} gridSize={48} opacity={0.28} seed={7} />
           <div className="absolute inset-0 -z-20">
             <HoloMosaic
@@ -277,17 +279,22 @@ export default function App() {
               </div>
             </div>
           </div>
-        </section>
+        </MaskReveal>
+
+        <Marquee items={['Tauri v2', 'React 19', 'Rust core', 'Native desktop', 'Windows ready']} />
 
         <section id="features" className="border-t border-line">
           <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-            <FeatureRail features={features} className="motion-reveal" />
+            <MaskReveal variant="up">
+              <FeatureRail features={features} className="motion-reveal" />
+            </MaskReveal>
           </div>
         </section>
 
         <section id="download" className="border-t border-line">
           <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
-            <div className="motion-card relative overflow-hidden rounded-2xl border border-line bg-surface px-7 py-12 sm:px-14 sm:py-16">
+            <MaskReveal variant="wipe">
+              <div className="motion-card relative overflow-hidden rounded-2xl border border-line bg-surface px-7 py-12 sm:px-14 sm:py-16">
               <SignalGrid dotCount={12} gridSize={36} opacity={0.16} seed={19} />
               <div className="relative grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
                 <div>
@@ -306,7 +313,8 @@ export default function App() {
                   </a>
                 </div>
               </div>
-            </div>
+              </div>
+            </MaskReveal>
           </div>
         </section>
         <section id="about" className="border-t border-line">
