@@ -7,6 +7,7 @@ import FeatureRail from '@/components/FeatureRail'
 import SignalGrid from '@/components/SignalGrid'
 import MaskReveal from '@/components/MaskReveal'
 import Marquee from '@/components/Marquee'
+import MegaPanels from '@/components/MegaPanels'
 import SwarmCursor from '@/components/SwarmCursor'
 import HoloMosaic from '@/components/HoloMosaic'
 import TechText from '@/components/TechText'
@@ -39,6 +40,7 @@ const menuItems = [
     children: [
       { value: 'home', label: '首页', icon: Home01Icon },
       { value: 'features', label: '核心能力', icon: Layers01Icon },
+      { value: 'architecture', label: '系统架构', icon: Layers01Icon },
       { value: 'download', label: '下载', icon: Download04Icon },
       { value: 'about', label: '关于项目', icon: InformationCircleIcon },
     ],
@@ -59,7 +61,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
-    const sections = ['home', 'features', 'download', 'about']
+    const sections = ['home', 'features', 'architecture', 'download', 'about']
       .map((id) => document.getElementById(id))
       .filter(Boolean)
     const observer = new IntersectionObserver(
@@ -290,6 +292,8 @@ export default function App() {
             </MaskReveal>
           </div>
         </section>
+
+        <MegaPanels id="architecture" />
 
         <section id="download" className="border-t border-line">
           <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
