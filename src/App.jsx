@@ -8,6 +8,7 @@ import SignalGrid from '@/components/SignalGrid'
 import MaskReveal from '@/components/MaskReveal'
 import Marquee from '@/components/Marquee'
 import MegaPanels from '@/components/MegaPanels'
+import HorizontalDeck from '@/components/HorizontalDeck'
 import SwarmCursor from '@/components/SwarmCursor'
 import HoloMosaic from '@/components/HoloMosaic'
 import TechText from '@/components/TechText'
@@ -41,6 +42,7 @@ const menuItems = [
       { value: 'home', label: '首页', icon: Home01Icon },
       { value: 'features', label: '核心能力', icon: Layers01Icon },
       { value: 'architecture', label: '系统架构', icon: Layers01Icon },
+      { value: 'workflow', label: '开发流程', icon: Layers01Icon },
       { value: 'download', label: '下载', icon: Download04Icon },
       { value: 'about', label: '关于项目', icon: InformationCircleIcon },
     ],
@@ -61,7 +63,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
-    const sections = ['home', 'features', 'architecture', 'download', 'about']
+    const sections = ['home', 'features', 'architecture', 'workflow', 'download', 'about']
       .map((id) => document.getElementById(id))
       .filter(Boolean)
     const observer = new IntersectionObserver(
@@ -295,6 +297,8 @@ export default function App() {
 
         <MegaPanels id="architecture" />
 
+        <HorizontalDeck id="workflow" />
+
         <section id="download" className="border-t border-line">
           <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
             <MaskReveal variant="wipe">
@@ -322,7 +326,8 @@ export default function App() {
           </div>
         </section>
         <section id="about" className="border-t border-line">
-          <div className="mx-auto grid max-w-5xl gap-12 px-6 py-20 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <MaskReveal variant="up">
+            <div className="mx-auto grid max-w-5xl gap-12 px-6 py-20 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div>
               <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">About / WingHarness</p>
               <h2 className="mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">为桌面应用而生的起点</h2>
@@ -337,7 +342,8 @@ export default function App() {
                 <div><p className="font-mono text-[10px] text-muted uppercase">Focus</p><p className="mt-2 text-sm font-medium">Ship faster</p></div>
               </div>
             </div>
-          </div>
+            </div>
+          </MaskReveal>
         </section>
       </main>
 
