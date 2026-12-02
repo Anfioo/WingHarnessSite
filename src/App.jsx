@@ -236,7 +236,7 @@ export default function App() {
             </p>
             <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 lg:gap-6">
               <div
-                className="relative h-28 w-[134px] shrink-0 sm:h-32 sm:w-[153px] md:h-40 md:w-[192px] lg:h-56 lg:w-[268px]"
+                className="relative h-[157px] w-[188px] shrink-0 sm:h-[179px] sm:w-[214px] md:h-56 md:w-[269px] lg:h-[314px] lg:w-[375px]"
                 aria-hidden="true"
               >
                 <MetallicPaint
