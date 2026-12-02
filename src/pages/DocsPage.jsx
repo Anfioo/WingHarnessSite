@@ -50,7 +50,7 @@ export default function DocsPage() {
       <MaskReveal as="section" variant="inset" className="relative isolate overflow-hidden border-b border-line">
         <SignalGrid dotCount={22} gridSize={48} opacity={0.2} seed={31} />
         <div className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-bg/10 to-bg" />
-        <div className="relative mx-auto max-w-5xl px-6 py-24 sm:py-32">
+        <div className="relative max-w-6xl px-6 py-24 sm:py-32 lg:ml-12">
           <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">Docs / WingHarness</p>
           <h1 className="mt-5 max-w-3xl text-3xl font-semibold tracking-tight sm:text-5xl">文档</h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
@@ -67,7 +67,7 @@ export default function DocsPage() {
         </div>
       </MaskReveal>
 
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+      <div className="max-w-6xl px-6 py-20 sm:py-24 lg:ml-12">
         <div className="grid gap-14 lg:grid-cols-[180px_1fr] lg:gap-20">
           <aside className="hidden lg:block">
             <nav className="sticky top-28 flex flex-col gap-3">

@@ -129,17 +129,19 @@ export default function App() {
   }, [])
 
   const jumpTo = useCallback((value, item) => {
-    setActiveSection(value)
     const target = item?.route ?? '/'
     if (target === '/') {
       const anchor = item?.anchor ?? value
       if (location.pathname === '/') {
+        setActiveSection(value)
         goToAnchor(anchor)
       } else {
-        navigate(`/?scroll=${anchor}`)
+        // 文档/关于 → 首页用新标签页，避免首页重载时的卡顿
+        window.open(`/?scroll=${anchor}`, '_blank', 'noopener,noreferrer')
       }
       return
     }
+    setActiveSection(value)
     navigate(target)
   }, [location.pathname, navigate, goToAnchor])
 
@@ -153,8 +155,8 @@ export default function App() {
 
   const jumpHome = useCallback(() => {
     if (location.pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' })
-    else navigate('/')
-  }, [location.pathname, navigate])
+    else window.open('/', '_blank', 'noopener,noreferrer')
+  }, [location.pathname])
 
   return (
     <SwarmCursor
