@@ -38,7 +38,7 @@ const propList = [
 ]
 
 export default function Demo3() {
-  useDocumentTitle('WingHarness-Demo 3')
+  useDocumentTitle('WH-Demo 3')
 
   const surfaceRef = useRef(null)
   const [settings, setSettings] = useState(defaults)

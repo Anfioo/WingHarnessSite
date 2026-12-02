@@ -21,7 +21,7 @@ const highlights = [
 ]
 
 export default function Demo1() {
-  useDocumentTitle('WingHarness-Demo 1')
+  useDocumentTitle('WH-Demo 1')
 
   return (
     <main className="demo-terminal">

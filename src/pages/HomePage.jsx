@@ -34,7 +34,7 @@ const features = [
 const githubUrl = 'https://github.com/Anfioo/WingHarness'
 
 export default function HomePage({ isDark }) {
-  useDocumentTitle('WingHarness-首页')
+  useDocumentTitle('WH-首页')
 
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger)

@@ -11,7 +11,7 @@ const facts = [
 ]
 
 export default function AboutPage() {
-  useDocumentTitle('WingHarness-关于项目')
+  useDocumentTitle('WH-关于项目')
 
   return (
     <main className="relative">

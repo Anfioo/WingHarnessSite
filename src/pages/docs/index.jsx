@@ -46,7 +46,7 @@ const sections = [
 ]
 
 export default function DocsHome() {
-  useDocumentTitle('WingHarness-文档')
+  useDocumentTitle('WH-文档')
 
   return (
     <main className="relative">

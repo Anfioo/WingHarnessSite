@@ -72,7 +72,7 @@ const propList = [
 ]
 
 export default function Demo2() {
-  useDocumentTitle('WingHarness-Demo 2')
+  useDocumentTitle('WH-Demo 2')
 
   const [settings, setSettings] = useState(defaults)
   const update = (key, value) => setSettings((current) => ({ ...current, [key]: value }))
