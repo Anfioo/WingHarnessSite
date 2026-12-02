@@ -11,6 +11,7 @@ import MegaPanels from '@/components/MegaPanels'
 import HorizontalDeck from '@/components/HorizontalDeck'
 import SwarmCursor from '@/components/SwarmCursor'
 import HoloMosaic from '@/components/HoloMosaic'
+import MetallicPaint from '@/components/MetallicPaint'
 import TechText from '@/components/TechText'
 import { usePrefersDark } from '@/hooks/usePrefersDark'
 
@@ -233,17 +234,41 @@ export default function App() {
             <p className="font-mono text-xs tracking-[0.18em] text-muted uppercase">
               Tauri v2 · Desktop Foundation
             </p>
-            <TechText
-              text="WingHarness"
-              fontSize={180}
-              fontWeight={600}
-              align="left"
-              reveal="letter"
-              intro="none"
-              clickKick
-              guides={false}
-              className="mt-3 h-40 w-full sm:h-52 lg:h-64"
-            />
+            <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 lg:gap-6">
+              <div
+                className="relative h-28 w-[134px] shrink-0 sm:h-32 sm:w-[153px] md:h-40 md:w-[192px] lg:h-56 lg:w-[268px]"
+                aria-hidden="true"
+              >
+                <MetallicPaint
+                  imageSrc="/logo-mark.svg"
+                  color={isDark ? '#ffffff' : '#a6a6ad'}
+                  density={2.4}
+                  softness={0.12}
+                  dispersion={0.32}
+                  distortion={0.06}
+                  edgeBend={0.85}
+                  angle={70}
+                  speed={1}
+                  scale={1}
+                  rotation={0}
+                  mouseTilt={0.6}
+                  lightMode={!isDark}
+                  bufferWidthScale={0.75}
+                  intro
+                />
+              </div>
+              <TechText
+                text="WingHarness"
+                fontSize={180}
+                fontWeight={600}
+                align="left"
+                reveal="letter"
+                intro="none"
+                clickKick
+                guides={false}
+                className="h-36 w-full min-w-0 sm:h-44 sm:w-auto sm:flex-1 lg:h-64"
+              />
+            </div>
             <h1 className="mt-8 max-w-2xl text-2xl font-semibold leading-[1.25] tracking-tight text-balance sm:text-3xl lg:text-4xl">
               把基础设施都接好，第一行代码就写业务。
             </h1>
