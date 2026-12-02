@@ -10,6 +10,7 @@ import HorizontalDeck from '@/components/HorizontalDeck'
 import HoloMosaic from '@/components/HoloMosaic'
 import MetallicPaint from '@/components/MetallicPaint'
 import TechText from '@/components/TechText'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 const features = [
   {
@@ -33,6 +34,8 @@ const features = [
 const githubUrl = 'https://github.com/Anfioo/WingHarness'
 
 export default function HomePage({ isDark }) {
+  useDocumentTitle('WingHarness-首页')
+
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
     const context = gsap.context(() => {

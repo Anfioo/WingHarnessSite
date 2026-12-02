@@ -7,7 +7,10 @@ import BranchedMenu from '@/components/BranchedMenu'
 import SwarmCursor from '@/components/SwarmCursor'
 import Preloader from '@/components/Preloader'
 import HomePage from '@/pages/HomePage'
-import DocsPage from '@/pages/DocsPage'
+import DocsHome from '@/pages/docs'
+import Demo1 from '@/pages/docs/demo1'
+import Demo2 from '@/pages/docs/demo2'
+import Demo3 from '@/pages/docs/demo3'
 import AboutPage from '@/pages/AboutPage'
 import { usePrefersDark } from '@/hooks/usePrefersDark'
 
@@ -29,7 +32,10 @@ const menuItems = [
   {
     label: '文档',
     children: [
-      { value: 'docs', label: '文档', icon: BookOpenIcon, route: '/docs' },
+      { value: 'docs', label: '文档首页', icon: BookOpenIcon, route: '/docs' },
+      { value: 'docs-demo1', label: 'Demo 1', icon: BookOpenIcon, route: '/docs/demo1' },
+      { value: 'docs-demo2', label: 'Demo 2', icon: BookOpenIcon, route: '/docs/demo2' },
+      { value: 'docs-demo3', label: 'Demo 3', icon: BookOpenIcon, route: '/docs/demo3' },
       { value: 'about', label: '关于项目', icon: InformationCircleIcon, route: '/about' },
     ],
   },
@@ -81,7 +87,7 @@ export default function App() {
   const location = useLocation()
   const navigate = useNavigate()
   const isHome = location.pathname === '/'
-  const isDocs = location.pathname === '/docs'
+  const isDocs = location.pathname.startsWith('/docs')
   const isAbout = location.pathname === '/about'
   const [activeSection, setActiveSection] = useState('home')
 
@@ -216,7 +222,10 @@ export default function App() {
 
         <Routes>
           <Route path="/" element={<HomePage isDark={isDark} />} />
-          <Route path="/docs" element={<DocsPage />} />
+          <Route path="/docs" element={<DocsHome />} />
+          <Route path="/docs/demo1" element={<Demo1 />} />
+          <Route path="/docs/demo2" element={<Demo2 />} />
+          <Route path="/docs/demo3" element={<Demo3 />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

@@ -1,5 +1,6 @@
 import SignalGrid from '@/components/SignalGrid'
 import MaskReveal from '@/components/MaskReveal'
+import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 
 const githubUrl = 'https://github.com/Anfioo/WingHarness'
 
@@ -44,7 +45,9 @@ const sections = [
   },
 ]
 
-export default function DocsPage() {
+export default function DocsHome() {
+  useDocumentTitle('WingHarness-文档')
+
   return (
     <main className="relative">
       <MaskReveal as="section" variant="inset" className="relative isolate overflow-hidden border-b border-line">
