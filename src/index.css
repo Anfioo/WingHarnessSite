@@ -94,3 +94,28 @@ body {
 @media (max-width: 640px) {
   .scroll-progress { z-index: 40; }
 }
+
+/* Circular reveal when switching between light and dark themes. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Expanding into dark: the new snapshot must sit above the old one. */
+:root[data-theme='dark']::view-transition-new(root) {
+  z-index: 9999;
+}
+
+:root[data-theme='dark']::view-transition-old(root) {
+  z-index: 1;
+}
+
+/* Fading back to light: the old (dark) snapshot shrinks above the new one. */
+:root[data-theme='light']::view-transition-old(root) {
+  z-index: 9999;
+}
+
+:root[data-theme='light']::view-transition-new(root) {
+  z-index: 1;
+}
